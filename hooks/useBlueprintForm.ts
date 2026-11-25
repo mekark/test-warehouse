@@ -146,7 +146,9 @@ export function useBlueprintForm() {
       const payload = await response.json().catch(() => null);
 
       if (!response.ok) {
-        throw new Error(payload?.message || "Unable to submit form.");
+        throw new Error(
+          payload?.message || "Unable to submit the form. Please try again.",
+        );
       }
 
       redirecting = true;
@@ -158,7 +160,11 @@ export function useBlueprintForm() {
       window.location.assign(`${window.location.pathname.replace(new RegExp("/$"), "")}/thank-you`);
     } catch (error) {
       setStatusMessage(
-        error instanceof Error ? error.message : "Something went wrong.",
+        error instanceof TypeError
+          ? "Network error. Please check your internet connection and try again."
+          : error instanceof Error
+            ? error.message
+            : "Something went wrong. Please try again.",
       );
     } finally {
       // Keep the form locked after a successful send: the page is navigating away,

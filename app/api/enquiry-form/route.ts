@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const UPSTREAM_ENDPOINT = "https://mekark-mail.onrender.com/api/enquiry-form";
+const UPSTREAM_ENDPOINT =
+  process.env.ENQUIRY_API_URL || "https://api.mekark.com/api/enquiry-form";
 
 function resolveUpstreamOrigin(request: NextRequest) {
   const directOrigin = request.headers.get("origin");
@@ -23,18 +24,27 @@ function resolveUpstreamOrigin(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    const body = await request.json().catch(() => null);
     const origin = request.headers.get("origin");
     const referer = request.headers.get("referer");
+
+    if (!body || typeof body !== "object") {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Invalid request. Please refresh the page and try again.",
+        },
+        { status: 400 },
+      );
+    }
 
     if (!body.name || !body.phone) {
       return NextResponse.json(
         {
-          message: "Missing required fields",
+          success: false,
+          message: "Please enter your name and phone number.",
         },
-        {
-          status: 400,
-        },
+        { status: 400 },
       );
     }
 
@@ -73,14 +83,16 @@ export async function POST(request: NextRequest) {
     console.log("UPSTREAM RESPONSE:", responseText);
 
     if (!response.ok) {
+      const isClientError = response.status >= 400 && response.status < 500;
+
       return NextResponse.json(
         {
           success: false,
-          message: "Upstream failed",
+          message: isClientError
+            ? "We couldn't accept your details. Please check the form and try again."
+            : "Our server is having trouble right now. Please try again in a moment or call us directly.",
         },
-        {
-          status: 500,
-        },
+        { status: isClientError ? 400 : 502 },
       );
     }
 
@@ -93,11 +105,11 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(
       {
-        message: "Internal server error",
+        success: false,
+        message:
+          "Something went wrong while submitting your enquiry. Please try again or call us directly.",
       },
-      {
-        status: 500,
-      },
+      { status: 500 },
     );
   }
 }
