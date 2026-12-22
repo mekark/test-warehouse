@@ -2,6 +2,7 @@ import Image, { getImageProps } from "next/image";
 import { preload } from "react-dom";
 import EnquiryFormButton from "@/components/EnquiryFormButton";
 import HeroMobileForm from "@/components/HeroMobileForm";
+import ClientLogoStrip from "@/components/ClientLogoStrip";
 import {
   PHONE_NUMBER,
   WHATSAPP_MESSAGE,
@@ -39,15 +40,6 @@ const { props: heroProps } = getImageProps({
   loading: "eager",
   className: "object-cover object-bottom",
 });
-
-// The four client logos and their crops from the mobile Figma node
-// (w / h = logo box inside the 64x40 tile, as in Figma).
-const LOGOS = [
-  { name: "L&T", src: "/Images/hero/mobile-lt.webp", w: 64, h: (64 * 1132) / 2084 },
-  { name: "CAT", src: "/Images/hero/mobile-cat.webp", w: 48, h: 48 },
-  { name: "TVS", src: "/Images/hero/mobile-tvs.webp", w: 52, h: 53 },
-  { name: "Tata", src: "/Images/hero/mobile-tata.webp", w: 32, h: 32 },
-] as const;
 
 const HIGHLIGHTS = [
   {
@@ -217,38 +209,8 @@ export default function BlueprintHeroMobile() {
             <p className="text-[14px] leading-[20px] font-semibold text-[#ED1D23] uppercase">
               Trusted Across India
             </p>
-            {/* One row always: tiles are 64px wide (Figma) but shrink on narrow phones,
-                and the gap tightens below 380px so all four logos still fit. */}
-            <div className="flex w-full flex-nowrap items-start gap-x-[18px] max-[379px]:gap-x-2">
-              {LOGOS.map((logo) => (
-                <div
-                  key={logo.name}
-                  className="flex h-[40px] min-w-0 flex-1 basis-0 items-center justify-center overflow-hidden rounded-[6px] bg-[#F9F6F7]"
-                >
-                  {logo.name === "Tata" ? (
-                    <span className="relative size-8 shrink-0 overflow-hidden">
-                      <Image
-                        src={logo.src}
-                        alt={logo.name}
-                        width={96}
-                        height={96}
-                        sizes="96px"
-                        className="absolute top-[-69.9%] left-[-100%] h-[301.97%] w-[300%] max-w-none"
-                      />
-                    </span>
-                  ) : (
-                    <Image
-                      src={logo.src}
-                      alt={logo.name}
-                      width={Math.round(logo.w)}
-                      height={Math.round(logo.h)}
-                      sizes="64px"
-                      className="block shrink-0 object-cover"
-                      style={{ width: logo.w, height: logo.h }}
-                    />
-                  )}
-                </div>
-              ))}
+            <div className="w-full overflow-hidden motion-reduce:overflow-x-auto">
+              <ClientLogoStrip />
             </div>
           </div>
 

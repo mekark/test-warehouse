@@ -352,11 +352,11 @@ export default function LeadBlueprintSection() {
                 WhatsApp Us Now
               </span>
             </MobileContactCard>
-
-            <Offices />
           </div>
 
           <MobileBlueprintForm />
+
+          <Offices />
         </div>
       </ShowAt>
 

@@ -2,8 +2,8 @@ import BlueprintHeroSection from "@/components/BlueprintHeroSection";
 import ProcessSection from "@/components/ProcessSection";
 import TechnicalSpecificationsSection from "@/components/TechnicalSpecificationsSection";
 import WhyMekarkSection from "@/components/WhyMekarkSection";
-import WhyEditorialMobile from "@/components/WhyEditorialMobile";
 import ProjectsGallerySection from "@/components/ProjectsGallerySection";
+import OngoingProjectsSection from "@/components/OngoingProjectsSection";
 import ManufacturingCapabilitiesSection from "@/components/ManufacturingCapabilitiesSection";
 import FaqAccordionSection from "@/components/FaqAccordionSection";
 import LeadBlueprintSection from "@/components/LeadBlueprintSection";
@@ -19,6 +19,7 @@ export default function Home() {
       <ProcessSection />
       <TechnicalSpecificationsSection />
       <WhyMekarkSection />
+      <OngoingProjectsSection />
       <ProjectsGallerySection />
       <ManufacturingCapabilitiesSection />
       <FaqAccordionSection />
